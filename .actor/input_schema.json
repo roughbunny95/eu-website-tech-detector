@@ -1,0 +1,44 @@
+{
+  "title": "Website Tech Stack Detector input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": {
+      "title": "Websites",
+      "type": "array",
+      "description": "One per line: a domain (example.com) or a full URL. Duplicates are removed.",
+      "editor": "stringList",
+      "prefill": ["allbirds.com", "https://www.mollie.com"]
+    },
+    "maxExtraPages": {
+      "title": "Extra pages per site",
+      "type": "integer",
+      "description": "Besides the homepage, scan up to this many pages of the same site whose link mentions payments, shipping, FAQ, help or cart (in 10+ languages). Payment methods are often listed only there. 0 = homepage only. You pay per website, not per page.",
+      "minimum": 0,
+      "maximum": 5,
+      "default": 2
+    },
+    "includeEvidence": {
+      "title": "Include evidence",
+      "type": "boolean",
+      "description": "For each technology, show what it was detected from (script URL, header, cookie, HTML) and on which page.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Websites in parallel",
+      "type": "integer",
+      "description": "How many websites to scan at the same time.",
+      "minimum": 1,
+      "maximum": 50,
+      "default": 10
+    },
+    "proxyConfiguration": {
+      "title": "Proxy",
+      "type": "object",
+      "description": "Optional. Use a proxy if many sites answer with bot protection. Not needed for most sites.",
+      "editor": "proxy",
+      "sectionCaption": "Advanced"
+    }
+  },
+  "required": ["websites"]
+}

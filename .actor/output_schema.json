@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Website Tech Stack Detector output",
+  "description": "One dataset row per website with the detected technologies, payment methods, privacy signals, legal pages and social profiles. The OUTPUT record summarises the run.",
+  "properties": {
+    "websites": {
+      "type": "string",
+      "title": "Websites",
+      "description": "One row per website: shop platform, CMS, payment providers (EU ones listed separately), analytics, ad pixels, consent banner, chat, reviews, CDN, privacy signals, legal pages and the full technology list with evidence.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Websites requested, scanned and failed (failed websites are not charged).",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

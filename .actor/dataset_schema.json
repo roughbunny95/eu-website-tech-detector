@@ -1,0 +1,32 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["domain", "ok", "ecommercePlatform", "cms", "paymentProviders", "euPaymentProviders",
+                   "consentPlatforms", "analytics", "advertising", "privacy.possibleTrackingBeforeConsent",
+                   "technologyCount", "error"],
+        "flatten": ["privacy"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": {"label": "Website", "format": "text"},
+          "ok": {"label": "Scanned", "format": "boolean"},
+          "ecommercePlatform": {"label": "Shop platform", "format": "text"},
+          "cms": {"label": "CMS", "format": "text"},
+          "paymentProviders": {"label": "Payments", "format": "array"},
+          "euPaymentProviders": {"label": "EU payments", "format": "array"},
+          "consentPlatforms": {"label": "Consent banner", "format": "array"},
+          "analytics": {"label": "Analytics", "format": "array"},
+          "advertising": {"label": "Ad pixels", "format": "array"},
+          "privacy.possibleTrackingBeforeConsent": {"label": "Trackers w/o consent tool", "format": "boolean"},
+          "technologyCount": {"label": "Technologies", "format": "number"},
+          "error": {"label": "Error", "format": "text"}
+        }
+      }
+    }
+  }
+}
