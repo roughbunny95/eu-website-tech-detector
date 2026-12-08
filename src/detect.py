@@ -44,6 +44,7 @@ class Page:
     lang: str | None = None
     title: str | None = None
     status: int = 200
+    visible: str = ""  # text a visitor can see plus image/icon labels (no scripts, styles or JSON)
 
 
 class _Parser(HTMLParser):
@@ -59,6 +60,8 @@ class _Parser(HTMLParser):
         self._in_title = False
         self._script: Script | None = None
         self._anchor: list | None = None
+        self._skip = 0  # inside <style>, <noscript>, <template>
+        self.visible: list[str] = []
 
     def _abs(self, u):
         try:
@@ -68,6 +71,15 @@ class _Parser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
+        if tag in ("style", "noscript", "template"):
+            self._skip += 1
+        for k in ("alt", "title", "aria-label"):
+            if a.get(k):
+                self.visible.append(a[k])
+        if tag in ("img", "source", "use", "image") or (tag == "svg" and a.get("aria-labelledby")):
+            for k in ("src", "srcset", "data-src", "href", "xlink:href", "aria-labelledby"):
+                if a.get(k) and not a[k].startswith("data:"):
+                    self.visible.append(a[k][:300])
         if tag == "html" and a.get("lang"):
             self.lang = a["lang"].strip()
         elif tag == "title":
@@ -92,6 +104,8 @@ class _Parser(HTMLParser):
             self.links.append(self._anchor)
 
     def handle_endtag(self, tag):
+        if tag in ("style", "noscript", "template") and self._skip:
+            self._skip -= 1
         if tag == "script" and self._script is not None:
             self.scripts.append(self._script)
             self._script = None
@@ -103,7 +117,10 @@ class _Parser(HTMLParser):
     def handle_data(self, data):
         if self._script is not None:
             self._script.content += data
-        elif self._in_title and self.title is None:
+            return
+        if not self._skip and data.strip():
+            self.visible.append(data.strip())
+        if self._in_title and self.title is None:
             self.title = data.strip() or None
         if self._anchor is not None:
             self._anchor[1] += data
@@ -120,7 +137,8 @@ def parse(url: str, html: str, headers: dict, cookies: list) -> Page:
         p.scripts.append(p._script)
     return Page(url=url, html=html, headers={k.lower(): v for k, v in headers.items()}, cookies=cookies,
                 scripts=p.scripts, resources=p.resources,
-                links=[(h, " ".join(t.split())) for h, t in p.links], metas=p.metas, lang=p.lang, title=p.title)
+                links=[(h, " ".join(t.split())) for h, t in p.links], metas=p.metas, lang=p.lang, title=p.title,
+                visible="\n".join(p.visible))
 
 
 # ---------------------------------------------------------------- technologies
@@ -187,10 +205,14 @@ def detect_techs(page: Page) -> dict:
                 add(t, "high", f"inline-script:{rx.pattern}")
                 break
         if t["name"] not in found:
+            # Payment names are matched only where a visitor sees them (text, logos, icon labels):
+            # shop platforms embed JSON listing every method they could support.
+            hay = page.visible if t["cat"] == "Payments" else page.html
             for rx in t["_html"] + t["_html_cs"]:
-                m = rx.search(page.html)
+                m = rx.search(hay)
                 if m:
-                    add(t, "medium", f"html:{_short(m.group(0), 40)}")
+                    ctx = " ".join(hay[max(0, m.start() - 45): m.end() + 45].split())
+                    add(t, "medium", f"{'text' if hay is page.visible else 'html'}:…{ctx}…")
                     break
 
     # versions from resource URLs

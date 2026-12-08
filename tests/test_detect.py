@@ -85,3 +85,14 @@ def test_normalize_and_blocked():
     assert blocked_reason(403, {}, "<title>Just a moment...</title>")
     assert blocked_reason(200, {"cf-mitigated": "challenge"}, "")
     assert blocked_reason(403, {}, "Forbidden") is None
+
+
+def test_payment_names_in_scripts_are_ignored():
+    html = ('<script>window.ShopifyPay={"methods":["satispay","bancontact","mbway"]}</script>'
+            '<script type="application/ld+json">{"paymentAccepted":"Klarna"}</script>'
+            '<footer><svg aria-labelledby="pi-twint"><title id="pi-twint">TWINT</title></svg>'
+            '<img src="/icons/ideal.svg" alt="iDEAL"> Pay with Satispay</footer>')
+    item = build_item("x", [parse("https://a.example/", html, {}, [])], True)
+    assert item["paymentProviders"] == ["iDEAL", "Satispay", "TWINT"]
+    sat = next(t for t in item["technologies"] if t["name"] == "Satispay")
+    assert sat["evidence"][0].startswith("text:") and "Pay with Satispay" in sat["evidence"][0]
