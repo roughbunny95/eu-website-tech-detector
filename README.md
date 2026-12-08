@@ -1,4 +1,4 @@
-# Website Tech Stack Detector: EU Payments, Shops & Cookie Consent
+# EU Tech Stack Detector: Payments & Shops
 
 See what any website is built with, **with a focus on European online shops**: which shop platform it runs on, which payment methods it offers (including the local ones that generic detectors miss), which trackers it loads, and whether a cookie consent tool is in place.
 
