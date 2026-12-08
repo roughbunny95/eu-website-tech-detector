@@ -1,30 +1,310 @@
 {
   "actorSpecification": 1,
-  "fields": {},
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "inputUrl": {
+        "type": "string",
+        "description": "Website as given in the input."
+      },
+      "url": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Final URL after redirects."
+      },
+      "domain": {
+        "type": "string",
+        "description": "Domain without www."
+      },
+      "ok": {
+        "type": "boolean",
+        "description": "False when the site could not be scanned (not charged); see error."
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why the site could not be scanned."
+      },
+      "statusCode": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "HTTP status of the homepage."
+      },
+      "title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Homepage title."
+      },
+      "metaDescription": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Homepage meta description."
+      },
+      "language": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Page language (html lang)."
+      },
+      "tldCountry": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Country of the domain ending (e.g. IT for .it)."
+      },
+      "ecommercePlatform": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Shop platform (Shopify, WooCommerce, Shopware, PrestaShop...)."
+      },
+      "cms": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "CMS (WordPress, TYPO3, Drupal...)."
+      },
+      "paymentProviders": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "All payment methods/providers found."
+      },
+      "euPaymentProviders": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Payment providers headquartered in the EU (Klarna, Satispay, Mollie, iDEAL...)."
+      },
+      "analytics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Analytics tools."
+      },
+      "advertising": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Ad pixels and tags."
+      },
+      "tagManagers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Tag managers."
+      },
+      "consentPlatforms": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Cookie consent tools."
+      },
+      "liveChat": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Chat widgets."
+      },
+      "emailMarketing": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "E-mail marketing tools."
+      },
+      "reviews": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Review widgets."
+      },
+      "siteSearch": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Site search tools."
+      },
+      "cdn": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "CDNs."
+      },
+      "hosting": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Hosting providers."
+      },
+      "webServer": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Web server."
+      },
+      "frameworks": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "JavaScript and web frameworks."
+      },
+      "languages": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Server-side languages."
+      },
+      "privacy": {
+        "type": "object",
+        "description": "Technical privacy signals from the homepage (not a legal assessment): consentPlatforms, hasConsentPlatform, iabTcfApi, googleConsentMode, trackers, trackerTagsWithoutConsentBlocking, possibleTrackingBeforeConsent, trackingCookiesSetByServer, googleFontsLoadedFromGoogle, youtubeEmbeds, youtubeEmbedsWithoutPrivacyMode."
+      },
+      "legal": {
+        "type": "object",
+        "description": "Links: privacyPolicyUrl, cookiePolicyUrl, legalNoticeUrl (Impressum etc.), termsUrl."
+      },
+      "socialProfiles": {
+        "type": "object",
+        "description": "Company profiles: facebook, instagram, linkedin, x, youtube, tiktok, pinterest."
+      },
+      "security": {
+        "type": "object",
+        "description": "https and hsts booleans."
+      },
+      "technologies": {
+        "type": "array",
+        "description": "Every technology with name, category, version, confidence (high/medium), vendorCountry, evidence and foundOn.",
+        "items": {
+          "type": "object"
+        }
+      },
+      "technologyCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "Number of technologies found."
+      },
+      "pagesScanned": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Pages read on this site."
+      },
+      "scannedAt": {
+        "type": "string",
+        "description": "Scan time, ISO 8601 UTC."
+      }
+    },
+    "required": [
+      "inputUrl",
+      "domain",
+      "ok"
+    ]
+  },
   "views": {
     "overview": {
       "title": "Overview",
       "transformation": {
-        "fields": ["domain", "ok", "ecommercePlatform", "cms", "paymentProviders", "euPaymentProviders",
-                   "consentPlatforms", "analytics", "advertising", "privacy.possibleTrackingBeforeConsent",
-                   "technologyCount", "error"],
-        "flatten": ["privacy"]
+        "fields": [
+          "domain",
+          "ok",
+          "ecommercePlatform",
+          "cms",
+          "paymentProviders",
+          "euPaymentProviders",
+          "consentPlatforms",
+          "analytics",
+          "advertising",
+          "privacy.possibleTrackingBeforeConsent",
+          "technologyCount",
+          "error"
+        ],
+        "flatten": [
+          "privacy"
+        ]
       },
       "display": {
         "component": "table",
         "properties": {
-          "domain": {"label": "Website", "format": "text"},
-          "ok": {"label": "Scanned", "format": "boolean"},
-          "ecommercePlatform": {"label": "Shop platform", "format": "text"},
-          "cms": {"label": "CMS", "format": "text"},
-          "paymentProviders": {"label": "Payments", "format": "array"},
-          "euPaymentProviders": {"label": "EU payments", "format": "array"},
-          "consentPlatforms": {"label": "Consent banner", "format": "array"},
-          "analytics": {"label": "Analytics", "format": "array"},
-          "advertising": {"label": "Ad pixels", "format": "array"},
-          "privacy.possibleTrackingBeforeConsent": {"label": "Trackers w/o consent tool", "format": "boolean"},
-          "technologyCount": {"label": "Technologies", "format": "number"},
-          "error": {"label": "Error", "format": "text"}
+          "domain": {
+            "label": "Website",
+            "format": "text"
+          },
+          "ok": {
+            "label": "Scanned",
+            "format": "boolean"
+          },
+          "ecommercePlatform": {
+            "label": "Shop platform",
+            "format": "text"
+          },
+          "cms": {
+            "label": "CMS",
+            "format": "text"
+          },
+          "paymentProviders": {
+            "label": "Payments",
+            "format": "array"
+          },
+          "euPaymentProviders": {
+            "label": "EU payments",
+            "format": "array"
+          },
+          "consentPlatforms": {
+            "label": "Consent banner",
+            "format": "array"
+          },
+          "analytics": {
+            "label": "Analytics",
+            "format": "array"
+          },
+          "advertising": {
+            "label": "Ad pixels",
+            "format": "array"
+          },
+          "privacy.possibleTrackingBeforeConsent": {
+            "label": "Trackers w/o consent tool",
+            "format": "boolean"
+          },
+          "technologyCount": {
+            "label": "Technologies",
+            "format": "number"
+          },
+          "error": {
+            "label": "Error",
+            "format": "text"
+          }
         }
       }
     }

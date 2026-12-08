@@ -50,3 +50,15 @@ def test_no_input_fails(tmp_path):
     proc = subprocess.run([sys.executable, "-m", "tests.mocked_run"], cwd=Path(__file__).parent.parent, env=env,
                           capture_output=True, text=True, timeout=120)
     assert proc.returncode != 0
+
+
+SCHEMA_INPUT = {"websites": ["bottegarossi.it", "https://nordicsocks.com", "blocked.example.com", "nowhere.invalid"]}
+
+
+def test_items_match_declared_schema(tmp_path):
+    import jsonschema
+    schema = json.loads((Path(__file__).parent.parent / ".actor" / "dataset_schema.json").read_text())["fields"]
+    items, _ = run_actor(tmp_path, SCHEMA_INPUT)
+    assert items
+    for item in items:
+        jsonschema.validate(item, schema)
